@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -130,6 +130,9 @@
     <None Include="examples\coroutine_test_server\conf\logger.conf" />
     <None Include="examples\coroutine_test_server\conf\router.conf" />
     <None Include="examples\coroutine_test_server\conf\coroutine_test_server.conf" />
+    <None Include="examples\invoke_stress_client\conf\invoke_stress_client.conf" />
+    <None Include="examples\invoke_stress_client\conf\logger_cli.conf" />
+    <None Include="examples\invoke_stress_client\conf\router.conf" />
     <None Include="examples\python\http_client.py" />
     <None Include="examples\python\rapid_client.py" />
     <None Include="examples\test_client_server\conf\logger.conf" />
@@ -152,6 +155,7 @@
     <Text Include="examples\CMakeLists.txt" />
     <Text Include="examples\coroutine_stress_testing\CMakeLists.txt" />
     <Text Include="examples\coroutine_test_server\CMakeLists.txt" />
+    <Text Include="examples\invoke_stress_client\CMakeLists.txt" />
     <Text Include="examples\README.txt" />
     <Text Include="examples\test_client_server\CMakeLists.txt" />
     <Text Include="examples\test_server\CMakeLists.txt" />
@@ -166,6 +170,8 @@
     <ClCompile Include="examples\coroutine_stress_testing\src\coro_test_server_handle.cpp" />
     <ClCompile Include="examples\coroutine_test_server\src\app_test_server_handle.cpp" />
     <ClCompile Include="examples\coroutine_test_server\src\test_main.cpp" />
+    <ClCompile Include="examples\invoke_stress_client\src\invoke_stress_client.cpp" />
+    <ClCompile Include="examples\invoke_stress_client\src\invoke_stress_main.cpp" />
     <ClCompile Include="examples\test_client_server\src\test_main.cpp" />
     <ClCompile Include="examples\test_client_server\src\test_client_server_handle.cpp" />
     <ClCompile Include="examples\test_server\src\test_main.cpp" />
@@ -225,6 +231,7 @@
     <ClCompile Include="src\service\service_handle.cpp" />
     <ClCompile Include="src\service\service_manager.cpp" />
     <ClCompile Include="src\tester\t_connection_lifecycle.cpp" />
+    <ClCompile Include="src\tester\t_fix_regression.cpp" />
     <ClCompile Include="src\tester\t_network_regression.cpp" />
     <ClCompile Include="src\tester\t_redis_pipeline.cpp" />
     <ClCompile Include="src\tester\t_redis_protocol.cpp" />
@@ -234,6 +241,7 @@
     <ClInclude Include="examples\coroutine_stress_testing\src\client_task_test.h" />
     <ClInclude Include="examples\coroutine_stress_testing\src\coro_test_server_handle.h" />
     <ClInclude Include="examples\coroutine_test_server\src\app_test_server_handle.h" />
+    <ClInclude Include="examples\invoke_stress_client\src\invoke_stress_client.h" />
     <ClInclude Include="examples\test_client_server\src\test_client_server_handle.h" />
     <ClInclude Include="examples\test_server\src\test_server_handle.h" />
     <ClInclude Include="src\event\thread_data_run.h" />
@@ -260,8 +268,6 @@
     <ClInclude Include="src\common\time.h" />
     <ClInclude Include="src\common\timer_mgr.h" />
     <ClInclude Include="src\context.h" />
-    <ClInclude Include="src\coroutine\coroutine.h" />
-    <ClInclude Include="src\coroutine\coroutine_actor.h" />
     <ClInclude Include="src\coroutine\coroutine_impl.h" />
     <ClInclude Include="src\coroutine\coroutine_context.h" />
     <ClInclude Include="src\coroutine\coroutine_schedule.h" />
