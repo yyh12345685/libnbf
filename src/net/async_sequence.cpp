@@ -3,6 +3,7 @@
 #include "service/service_manager.h"
 #include "net_thread_mgr/net_thread_mgr.h"
 #include "net/async_client_connect.h"
+#include "common/rate_limiter.h"
 
 namespace bdf{
 
@@ -60,9 +61,19 @@ EventMessage* AsyncSequence::Get(uint64_t sequence_id){
 void AsyncSequence::OnTimer(void* function_data){
   uint64_t sequence_id = *((uint64_t*)(function_data));
   EventMessage* msg = Get(sequence_id);
-  if (nullptr != msg){
-    async_client_con_->OnTimeout(msg);
+  if (nullptr == msg) {
+    // Already answered or cleared; *msg used to be logged before this check.
+    return;
   }
+  // Rate limited: under overload every request times out, and one log line
+  // per timeout slows the I/O thread that has to process them.
+  static common::RateLimiter timeout_log;
+  uint64_t suppressed = 0;
+  if (timeout_log.Allow(&suppressed)) {
+    INFO(logger, "AsyncSequence::OnTimer,seq id:" << sequence_id
+      << ",suppressed since last log:" << suppressed << ",msg:" << *msg);
+  }
+  async_client_con_->OnTimeout(msg);
 }
 
 std::list<EventMessage*> AsyncSequence::Clear(){
