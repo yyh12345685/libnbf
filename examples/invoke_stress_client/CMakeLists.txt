@@ -29,4 +29,3 @@ add_custom_target(invoke_stress_client_config
 )
 
 add_dependencies(invoke_stress_client invoke_stress_client_config)
-

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -231,7 +231,6 @@
     <ClCompile Include="src\service\service_handle.cpp" />
     <ClCompile Include="src\service\service_manager.cpp" />
     <ClCompile Include="src\tester\t_connection_lifecycle.cpp" />
-    <ClCompile Include="src\tester\t_fix_regression.cpp" />
     <ClCompile Include="src\tester\t_network_regression.cpp" />
     <ClCompile Include="src\tester\t_redis_pipeline.cpp" />
     <ClCompile Include="src\tester\t_redis_protocol.cpp" />
@@ -268,6 +267,8 @@
     <ClInclude Include="src\common\time.h" />
     <ClInclude Include="src\common\timer_mgr.h" />
     <ClInclude Include="src\context.h" />
+    <ClInclude Include="src\coroutine\coroutine.h" />
+    <ClInclude Include="src\coroutine\coroutine_actor.h" />
     <ClInclude Include="src\coroutine\coroutine_impl.h" />
     <ClInclude Include="src\coroutine\coroutine_context.h" />
     <ClInclude Include="src\coroutine\coroutine_schedule.h" />
