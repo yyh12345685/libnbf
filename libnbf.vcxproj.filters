@@ -284,6 +284,12 @@
     <ClCompile Include="examples\invoke_stress_client\src\invoke_stress_main.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="examples\coroutine_stress_testing\src\send_receive_stress_client.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="examples\coroutine_stress_testing\src\send_receive_stress_main.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\monitor\matrix.h">
@@ -533,6 +539,9 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="examples\invoke_stress_client\src\invoke_stress_client.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="examples\coroutine_stress_testing\src\send_receive_stress_client.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

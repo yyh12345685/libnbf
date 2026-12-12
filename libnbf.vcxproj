@@ -172,6 +172,8 @@
     <ClCompile Include="examples\coroutine_stress_testing\src\coro_client_main.cpp" />
     <ClCompile Include="examples\coroutine_stress_testing\src\coro_server_main.cpp" />
     <ClCompile Include="examples\coroutine_stress_testing\src\coro_test_server_handle.cpp" />
+    <ClCompile Include="examples\coroutine_stress_testing\src\send_receive_stress_client.cpp" />
+    <ClCompile Include="examples\coroutine_stress_testing\src\send_receive_stress_main.cpp" />
     <ClCompile Include="examples\coroutine_test_server\src\app_test_server_handle.cpp" />
     <ClCompile Include="examples\coroutine_test_server\src\test_main.cpp" />
     <ClCompile Include="examples\invoke_stress_client\src\invoke_stress_client.cpp" />
@@ -245,6 +247,7 @@
   <ItemGroup>
     <ClInclude Include="examples\coroutine_stress_testing\src\client_task_test.h" />
     <ClInclude Include="examples\coroutine_stress_testing\src\coro_test_server_handle.h" />
+    <ClInclude Include="examples\coroutine_stress_testing\src\send_receive_stress_client.h" />
     <ClInclude Include="examples\coroutine_test_server\src\app_test_server_handle.h" />
     <ClInclude Include="examples\invoke_stress_client\src\invoke_stress_client.h" />
     <ClInclude Include="examples\test_client_server\src\test_client_server_handle.h" />
