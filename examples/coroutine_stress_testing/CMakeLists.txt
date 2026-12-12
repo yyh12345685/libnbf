@@ -47,6 +47,22 @@ add_custom_target(coroutine_stress_testing_config
 
 add_dependencies(stress_client_test coroutine_stress_testing_config)
 
+add_executable(stress_send_receive_client
+  src/send_receive_stress_client.cpp
+  src/send_receive_stress_main.cpp
+)
+
+target_link_libraries(stress_send_receive_client
+  bdf
+  ${LOG4CPLUS_LIBRARIES}
+  ${TCMALLOC_LIBRARIES}
+  ${UNWIND_LIBRARIES}
+  pthread
+  rt
+)
+
+add_dependencies(stress_send_receive_client coroutine_stress_testing_config)
+
 add_executable(stress_server_test
   ${FILELIST}
   src/coro_server_main.cpp
