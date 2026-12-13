@@ -61,6 +61,7 @@ static void ProcessDebug(){
   scheduler->ProcessDebug();
 }
 
+// 协程执行函数
 void CoroutineServiceHandler::ProcessCoroutine(void* data){
   TRACE(logger_, "CoroutineServiceHandler::Process. thread id:"<< ThreadId::Get());
   HandleData* handle_data = (HandleData*)data;
@@ -106,20 +107,18 @@ void CoroutineServiceHandler::OnTimerCoro(void* function_data, int& coro_id){
 }
 
 void CoroutineServiceHandler::ProcessTask(HandleData* data){
-  std::queue<Task*> temp;
-  {
-    // task_ is pushed by other threads under lock_task_: read it under it too.
+  if (pending_tasks_.empty()) {
     std::lock_guard<std::mutex> guard(data->lock_task_);
     if (data->task_.empty()) {
       return;
     }
-    temp.swap(data->task_);
+    pending_tasks_.swap(data->task_);
   }
   TRACE(logger_, "CoroutineServiceHandler::ProcessTask.");
 
-  while (!temp.empty()) {
-    Task *task = temp.front();
-    temp.pop();
+  while (!pending_tasks_.empty()) {
+    Task* task = pending_tasks_.front();
+    pending_tasks_.pop();
     task->OnTask(nullptr);
   }
 

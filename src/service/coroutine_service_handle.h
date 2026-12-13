@@ -9,6 +9,7 @@
 namespace bdf { 
 
 class HandleData;
+class Task;
 
 class CoroutineServiceHandler : 
   public ServiceHandler{
@@ -43,6 +44,9 @@ private:
   void ProcessTask(HandleData* data);
 
   void ProcessMessageHandle(std::queue<EventMessage*>& msg_list);
+
+  // Other coroutines on this thread can take tasks while OnTask is suspended.
+  std::queue<Task*> pending_tasks_;
 
   // Messages taken from HandleData but not handled yet. A member (one per
   // handler thread) rather than a local of the running coroutine: when a

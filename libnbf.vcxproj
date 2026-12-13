@@ -125,6 +125,7 @@
     <None Include="examples\coroutine_stress_testing\conf\logger_cli.conf" />
     <None Include="examples\coroutine_stress_testing\conf\logger_svr.conf" />
     <None Include="examples\coroutine_stress_testing\conf\router.conf" />
+    <None Include="examples\coroutine_stress_testing\conf\stress_send_receive_client.conf" />
     <None Include="examples\coroutine_stress_testing\conf\stress_testing_client.conf" />
     <None Include="examples\coroutine_stress_testing\conf\stress_testing_server.conf" />
     <None Include="examples\coroutine_test_server\conf\logger.conf" />
