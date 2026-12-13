@@ -16,12 +16,12 @@ int main(int argc, char* argv[]) {
   });
   app.SetOnAfterStart([&] {
     auto& service_manager = bdf::service::GetServiceManager();
-    const auto count = service_manager.GetServiceHandleCount();
+    constexpr size_t kTasksPerThread = 10;
+    const auto count = service_manager.GetServiceHandleCount() * kTasksPerThread;
     stress_tasks.reserve(count);
     for (size_t i = 0; i < count; ++i) {
       stress_tasks.emplace_back(*app.GetClientMgr(), stop_requested);
     }
-    // Each long-running task occupies one service thread's task queue.
     for (auto& task : stress_tasks) {
       service_manager.SendTaskToServiceHandle(&task);
     }

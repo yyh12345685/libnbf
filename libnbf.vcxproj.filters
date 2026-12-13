@@ -49,6 +49,7 @@
     <None Include="examples\invoke_stress_client\conf\invoke_stress_client.conf" />
     <None Include="examples\invoke_stress_client\conf\logger_cli.conf" />
     <None Include="examples\invoke_stress_client\conf\router.conf" />
+    <None Include="examples\coroutine_stress_testing\conf\stress_send_receive_client.conf" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="CMakeLists.txt" />

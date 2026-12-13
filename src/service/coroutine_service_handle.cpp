@@ -34,15 +34,19 @@ void CoroutineServiceHandler::Run(HandleData* data){
 
   while (data->is_run) {
     ProcessTimer();
+    // CoroutineResumeActive() 尝试取出一个已被响应或超时唤醒的协程去继续执行
     if (scheduler->CoroutineResumeActive()) {
       continue;
     }
 
+    // 获取可用协程
     CoroContext* coro = scheduler->GetAvailableCoro();
     if (!coro) {
       usleep(100);
       continue;
     }
+
+    // 切到协程函数ProcessCoroutine执行
     scheduler->ScCoroutineResume(coro);
   }
   INFO(logger_, "CoroutineServiceHandler::Run exit.");
@@ -53,6 +57,7 @@ static void ProcessDebug(){
   scheduler->ProcessDebug();
 }
 
+// 协程执行函数
 void CoroutineServiceHandler::ProcessCoroutine(void* data){
   TRACE(logger_, "CoroutineServiceHandler::Process. thread id:"<< ThreadId::Get());
   HandleData* handle_data = (HandleData*)data;
@@ -84,20 +89,18 @@ void CoroutineServiceHandler::OnTimerCoro(void* function_data) {
 }
 
 void CoroutineServiceHandler::ProcessTask(HandleData* data){
-  std::queue<Task*> temp;
-  {
-    // task_ is pushed by other threads under lock_task_: read it under it too.
+  if (pending_tasks_.empty()) {
     std::lock_guard<std::mutex> guard(data->task_lock_);
     if (data->task_.empty()) {
       return;
     }
-    temp.swap(data->task_);
+    pending_tasks_.swap(data->task_);
   }
   TRACE(logger_, "CoroutineServiceHandler::ProcessTask.");
 
-  while (!temp.empty()) {
-    Task *task = temp.front();
-    temp.pop();
+  while (!pending_tasks_.empty()) {
+    Task* task = pending_tasks_.front();
+    pending_tasks_.pop();
     task->OnTask(nullptr);
   }
 
