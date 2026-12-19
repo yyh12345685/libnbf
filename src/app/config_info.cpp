@@ -1,6 +1,7 @@
 #include "app/config_info.h"
 #include "common/ini_files.h"
 #include "common/string_util.h"
+#include "coroutine/coroutine.h"
 
 namespace bdf{
 
@@ -123,7 +124,18 @@ int ConfigInfo::LoadServiceConfig(CIniFileS& ini, ServiceConfig* config){
   }
   config->coroutine_size = static_cast<uint32_t>(coroutine_size);
   config->coroutine_type = ini.GetValueInt("io_service", "coroutine_type", 0);
+  if (config->coroutine_type != Coroutine::kCoroutineTypeC &&
+      config->coroutine_type != Coroutine::kCoroutineTypeLibcoro) {
+    ERROR(logger_, "coroutine_type must be 0 (C) or 1 (libcoro), got "
+      << config->coroutine_type);
+    return -1;
+  }
   config->coroutine_stack_size = ini.GetValueInt("io_service", "coroutine_stack_size");
+  if (config->coroutine_stack_size < 0) {
+    ERROR(logger_, "coroutine_stack_size must be >= 0, got "
+      << config->coroutine_stack_size);
+    return -1;
+  }
   int max_coroutine_size = ini.GetValueInt("io_service", "max_coroutine_size",
     coroutine_size > 10000 ? coroutine_size : 10000);
   if (max_coroutine_size < coroutine_size) {

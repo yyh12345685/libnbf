@@ -54,6 +54,8 @@ set(BDF_SRC
   coroutine/coroutine_schedule.cpp
   coroutine/coroutine_impl_c/coroutine_impl_c.cpp
   coroutine/coroutine_impl_c/coroutine_actor_c.cpp
+  coroutine/coroutine_impl_coro/coroutine_impl_coro.cpp
+  coroutine/coroutine_impl_coro/coro.c
 
   service/service_manager.cpp
   service/service_handle.cpp

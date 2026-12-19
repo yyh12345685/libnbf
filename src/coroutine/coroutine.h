@@ -23,7 +23,8 @@ public:
   };
 
   enum {
-    kCoroutineTypeC = 0, 
+    kCoroutineTypeC = 0,
+    kCoroutineTypeLibcoro = 1,
   };
 
   virtual int CoroutineSize() { return 0; }

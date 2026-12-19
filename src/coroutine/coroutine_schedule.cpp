@@ -3,6 +3,7 @@
 #include "coroutine_manager.h"
 #include "common/thread_id.h"
 #include "coroutine/coroutine_impl_c/coroutine_impl_c.h"
+#include "coroutine/coroutine_impl_coro/coroutine_impl_coro.h"
 
 namespace bdf {
 
@@ -24,6 +25,9 @@ void CoroutineSchedule::InitCoroSchedule(
   {
   case Coroutine::kCoroutineTypeC:
     coro_impl_ = new CoroutineImplc();
+    break;
+  case Coroutine::kCoroutineTypeLibcoro:
+    coro_impl_ = new CoroutineImplCoro();
     break;
   default:
     ERROR(logger_, "InitCoroSchedule unkown coroutine_type:" << coroutine_type);

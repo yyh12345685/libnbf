@@ -237,6 +237,12 @@
     <ClCompile Include="examples\coroutine_stress_testing\src\coro_test_server_handle.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\coroutine\coroutine_impl_coro\coroutine_impl_coro.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\coroutine\coroutine_impl_coro\coro.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
     <ClCompile Include="examples\coroutine_stress_testing\src\coro_server_main.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
@@ -501,6 +507,15 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="examples\coroutine_stress_testing\src\coro_test_server_handle.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\coroutine\coroutine_impl_coro\coroutine_impl_coro.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\coroutine\coroutine_impl_coro\coro.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\coroutine\coroutine_impl_coro\config.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="examples\coroutine_stress_testing\src\client_task_test.h">
