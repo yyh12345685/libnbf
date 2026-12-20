@@ -125,8 +125,9 @@ int ConfigInfo::LoadServiceConfig(CIniFileS& ini, ServiceConfig* config){
   config->coroutine_size = static_cast<uint32_t>(coroutine_size);
   config->coroutine_type = ini.GetValueInt("io_service", "coroutine_type", 0);
   if (config->coroutine_type != Coroutine::kCoroutineTypeC &&
-      config->coroutine_type != Coroutine::kCoroutineTypeLibcoro) {
-    ERROR(logger_, "coroutine_type must be 0 (C) or 1 (libcoro), got "
+      config->coroutine_type != Coroutine::kCoroutineTypeLibcoro &&
+      config->coroutine_type != Coroutine::kCoroutineTypeBoost) {
+    ERROR(logger_, "coroutine_type must be 0 (C), 1 (libcoro), or 2 (Boost), got "
       << config->coroutine_type);
     return -1;
   }

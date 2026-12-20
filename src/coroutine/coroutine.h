@@ -25,6 +25,7 @@ public:
   enum {
     kCoroutineTypeC = 0,
     kCoroutineTypeLibcoro = 1,
+    kCoroutineTypeBoost = 2,
   };
 
   virtual int CoroutineSize() { return 0; }

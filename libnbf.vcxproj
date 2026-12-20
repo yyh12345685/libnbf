@@ -175,6 +175,7 @@
     <ClCompile Include="examples\coroutine_stress_testing\src\coro_test_server_handle.cpp" />
     <ClCompile Include="src\coroutine\coroutine_impl_coro\coroutine_impl_coro.cpp" />
     <ClCompile Include="src\coroutine\coroutine_impl_coro\coro.c" />
+    <ClCompile Include="src\coroutine\coroutine_impl_boost\coroutine_impl_boost.cpp" />
     <ClCompile Include="examples\coroutine_stress_testing\src\send_receive_stress_client.cpp" />
     <ClCompile Include="examples\coroutine_stress_testing\src\send_receive_stress_main.cpp" />
     <ClCompile Include="examples\coroutine_test_server\src\app_test_server_handle.cpp" />
@@ -253,6 +254,20 @@
     <ClInclude Include="src\coroutine\coroutine_impl_coro\coroutine_impl_coro.h" />
     <ClInclude Include="src\coroutine\coroutine_impl_coro\coro.h" />
     <ClInclude Include="src\coroutine\coroutine_impl_coro\config.h" />
+    <ClInclude Include="src\coroutine\coroutine_impl_boost\coroutine_impl_boost.h" />
+    <ClInclude Include="src\coroutine\coroutine_impl_boost\boost_fcontext.h" />
+    <MASM Include="src\coroutine\coroutine_impl_boost\jump_i386_ms_pe_masm.asm">
+      <ExcludedFromBuild Condition="'$(Platform)'=='x64'">true</ExcludedFromBuild>
+    </MASM>
+    <MASM Include="src\coroutine\coroutine_impl_boost\make_i386_ms_pe_masm.asm">
+      <ExcludedFromBuild Condition="'$(Platform)'=='x64'">true</ExcludedFromBuild>
+    </MASM>
+    <MASM Include="src\coroutine\coroutine_impl_boost\jump_x86_64_ms_pe_masm.asm">
+      <ExcludedFromBuild Condition="'$(Platform)'=='Win32'">true</ExcludedFromBuild>
+    </MASM>
+    <MASM Include="src\coroutine\coroutine_impl_boost\make_x86_64_ms_pe_masm.asm">
+      <ExcludedFromBuild Condition="'$(Platform)'=='Win32'">true</ExcludedFromBuild>
+    </MASM>
     <ClInclude Include="examples\coroutine_stress_testing\src\send_receive_stress_client.h" />
     <ClInclude Include="examples\coroutine_test_server\src\app_test_server_handle.h" />
     <ClInclude Include="examples\invoke_stress_client\src\invoke_stress_client.h" />

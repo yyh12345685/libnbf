@@ -243,6 +243,9 @@
     <ClCompile Include="src\coroutine\coroutine_impl_coro\coro.c">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="src\coroutine\coroutine_impl_boost\coroutine_impl_boost.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
     <ClCompile Include="examples\coroutine_stress_testing\src\coro_server_main.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
@@ -518,6 +521,12 @@
     <ClInclude Include="src\coroutine\coroutine_impl_coro\config.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="src\coroutine\coroutine_impl_boost\coroutine_impl_boost.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="src\coroutine\coroutine_impl_boost\boost_fcontext.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
     <ClInclude Include="examples\coroutine_stress_testing\src\client_task_test.h">
       <Filter>头文件</Filter>
     </ClInclude>
@@ -561,4 +570,9 @@
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
-</Project>
+  <ItemGroup>
+    <MASM Include="src\coroutine\coroutine_impl_boost\jump_i386_ms_pe_masm.asm"><Filter>源文件</Filter></MASM>
+    <MASM Include="src\coroutine\coroutine_impl_boost\make_i386_ms_pe_masm.asm"><Filter>源文件</Filter></MASM>
+    <MASM Include="src\coroutine\coroutine_impl_boost\jump_x86_64_ms_pe_masm.asm"><Filter>源文件</Filter></MASM>
+    <MASM Include="src\coroutine\coroutine_impl_boost\make_x86_64_ms_pe_masm.asm"><Filter>源文件</Filter></MASM>
+  </ItemGroup></Project>

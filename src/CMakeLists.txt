@@ -5,6 +5,8 @@ include_directories(
   ${LOG4CPLUS_INCLUDE_DIRS}
 )
 
+enable_language(ASM)
+
 set(BDF_SRC
   message_base.cpp
 
@@ -56,6 +58,9 @@ set(BDF_SRC
   coroutine/coroutine_impl_c/coroutine_actor_c.cpp
   coroutine/coroutine_impl_coro/coroutine_impl_coro.cpp
   coroutine/coroutine_impl_coro/coro.c
+  coroutine/coroutine_impl_boost/coroutine_impl_boost.cpp
+  coroutine/coroutine_impl_boost/jump_x86_64_sysv_elf_gas.S
+  coroutine/coroutine_impl_boost/make_x86_64_sysv_elf_gas.S
 
   service/service_manager.cpp
   service/service_handle.cpp
